@@ -369,7 +369,7 @@ tr.clk{cursor:pointer}
    resets the demo. Layout and wording follow the real Dexa Cashier app.
    ===================================================================== */
 const CONTACT = {phone:'0750 409 9299', wa:'9647504099299', fb:'https://facebook.com/dexa.cashier'};
-const MARKET = 'مارکێتی نموونە';
+const MARKET = 'کۆگای کارەبا و بیناسازی';
 
 /* ---------- tiny helpers ---------- */
 const $ = (s,el=document)=>el.querySelector(s);
@@ -400,51 +400,51 @@ function seed(){
   const now=new Date();
   const day=(o,h=10,m=0)=>{const d=new Date(now);d.setDate(d.getDate()+o);d.setHours(h,m,0,0);return d;};
   const cats=[
-    {id:1,name:'خواردەمەنی',em:'🍚'},{id:2,name:'شیرەمەنی',em:'🥛'},{id:3,name:'خواردنەوە',em:'🥤'},
-    {id:4,name:'شیرینی',em:'🍫'},{id:5,name:'پاککەرەوە',em:'🧴'},{id:6,name:'نانەوا',em:'🍞'},
-    {id:7,name:'میوە و سەوزە',em:'🍎'},{id:8,name:'گۆشت',em:'🍗'},
+    {id:1,name:'وایەر و کابل',em:'🔌'},{id:2,name:'گڵۆپ و ڕووناکی',em:'💡'},{id:3,name:'سویچ و پریز',em:'🎛️'},
+    {id:4,name:'ئامێری کارەبایی',em:'⚡'},{id:5,name:'بۆیە',em:'🎨'},{id:6,name:'سمێنت و گەچ',em:'🧱'},
+    {id:7,name:'ئامرازی دەستی',em:'🔨'},{id:8,name:'بۆڕی و ئاو',em:'🚰'},
   ];
   const companies=[
-    {id:1,name:'کۆمپانیای ئاسیا بۆ بازرگانی',phone:'0750 111 2233'},
-    {id:2,name:'کۆمپانیای نەوڕۆز',phone:'0770 444 5566'},
-    {id:3,name:'کۆمپانیای کوردستان فوود',phone:'0751 777 8899'},
-    {id:4,name:'کارگەی شیری هەولێر',phone:'0750 222 3344'},
+    {id:1,name:'کۆمپانیای نوور بۆ کەرەستەی کارەبا',phone:'0750 111 2233'},
+    {id:2,name:'کۆمپانیای ئاسۆ بۆ بیناسازی',phone:'0770 444 5566'},
+    {id:3,name:'کارگەی بۆیەی کوردستان',phone:'0751 777 8899'},
+    {id:4,name:'کۆمپانیای ئەلوان بۆ ئامراز',phone:'0750 222 3344'},
   ];
   // [name, en, barcode, cat, buy, price, whole, dozen, qty, brand, company, unit, expiryOffsetDays, cur]
   const P=[
-    ['برنجی بەسمەتی ٥ کگ','Basmati Rice 5kg','6281006410018',1,11000,13500,12750,4,46,'تیلدا',1,'piece',420],
-    ['ڕۆنی گوڵەبەڕۆژە ١ لیتر','Sunflower Oil 1L','6281007020014',1,2250,2750,2500,12,88,'عافیە',1,'piece',260],
-    ['شەکر ١ کگ','Sugar 1kg','6260100700016',1,1100,1500,1350,10,120,'—',2,'piece',600],
-    ['چای کەیلان ٤٥٠ گ','Ceylon Tea 450g','6291003010016',1,4250,5500,5000,24,34,'ئەحمەد تی',1,'piece',540],
-    ['ماکەرۆنی ٥٠٠ گ','Pasta 500g','8076800195057',1,700,1000,875,20,9,'باریلا',2,'piece',300],
-    ['تەماتەی قوتوو ٤٠٠ گ','Tomato Paste 400g','6281100310016',1,800,1250,1000,24,64,'دیاری',3,'piece',23],
-    ['ماستی ١ کگ','Yogurt 1kg','6260018410014',2,1350,2000,1750,6,28,'شیری هەولێر',4,'piece',4],
-    ['شیری تازە ١ لیتر','Fresh Milk 1L','6260018410021',2,1100,1500,1350,12,40,'شیری هەولێر',4,'piece',6],
-    ['پەنیری سپی ٥٠٠ گ','White Cheese 500g','6260018410038',2,2750,3750,3500,8,6,'پینار',4,'piece',-2],
-    ['ئاوی ٥٠٠ مل','Water 500ml','6264002010012',3,150,250,200,12,300,'ڕەوان',3,'piece',700],
-    ['پێپسی ٣٣٠ مل','Pepsi 330ml','6281037010014',3,450,750,625,24,190,'پێپسی',2,'piece',180],
-    ['شەربەتی پرتەقاڵ ١ لیتر','Orange Juice 1L','6290360510011',3,1250,1750,1500,12,22,'ڕانی',2,'piece',95],
-    ['شۆکولاتەی گالاکسی','Galaxy Chocolate','5000159461122',4,700,1000,900,24,75,'گالاکسی',1,'piece',150],
-    ['بسکیتی شۆکولات','Chocolate Biscuit','6281036110012',4,350,500,450,48,140,'ئۆلکەر',3,'piece',210],
-    ['چیپسی تەماتە','Tomato Chips','6281100810011',4,400,500,450,36,4,'لەیز',3,'piece',75],
-    ['سابوونی دەست','Hand Soap','8690637810011',5,1000,1500,1250,12,32,'دالین',2,'piece',900],
-    ['شامپۆی ٤٠٠ مل','Shampoo 400ml','8001841210012',5,3000,4250,3750,12,18,'هێد ئاند شۆڵدەرز',2,'piece',800],
-    ['دەسماڵی کاغەز','Tissue Box','6281100910017',5,750,1250,1000,30,60,'فاین',1,'piece',1000],
-    ['نانی تۆست','Toast Bread','6260111110019',6,900,1250,1100,10,15,'نانی ئاسۆ',3,'piece',2],
-    ['هێلکە ٣٠ دانە','Eggs 30pcs','2000000000301',6,5250,6500,6000,1,20,'کێڵگەی کەرکووک',3,'piece',12],
-    ['تەماتە','Tomato','2000000000011',7,600,1000,0,1,55,'—',3,'kg',0],
-    ['پەتاتە','Potato','2000000000028',7,500,750,0,1,80,'—',3,'kg',0],
-    ['سێو','Apple','2000000000035',7,1250,2000,0,1,35,'—',3,'kg',0],
-    ['مریشکی بەستوو ١ کگ','Frozen Chicken 1kg','7891515210011',8,3500,4500,4250,10,24,'سادیا',1,'piece',150],
+    ['وایەری ٢.٥ ملم','Wire 2.5mm','6290001100011',1,350,500,450,100,850,'ئەلسەوێدی',1,'m',0],
+    ['وایەری ٤ ملم','Wire 4mm','6290001100028',1,550,750,700,100,600,'ئەلسەوێدی',1,'m',0],
+    ['کابلی ٣×٢.٥ ملم','Cable 3x2.5mm','6290001100035',1,1250,1750,1600,100,300,'جەنەڕاڵ کابل',1,'m',0],
+    ['گڵۆپی LED ١٢ وات','LED Bulb 12W','8718699600011',2,1500,2250,2000,50,140,'فیلیپس',1,'piece',0],
+    ['گڵۆپی LED ٢٠ وات','LED Bulb 20W','8718699600028',2,2250,3250,3000,50,95,'فیلیپس',1,'piece',0],
+    ['پرۆژێکتەری LED ٥٠ وات','LED Floodlight 50W','6970123400019',2,9000,13000,12000,20,18,'ئۆسرام',1,'piece',0],
+    ['سویچی تاک','Single Switch','8690495100015',3,750,1250,1000,10,200,'ڤیکۆ',1,'piece',0],
+    ['پریزی دووانە','Double Socket','8690495100022',3,1250,2000,1750,10,160,'ڤیکۆ',1,'piece',0],
+    ['بەرقی ٦ دانەیی','Extension Strip 6-way','6970123400026',4,4500,6500,6000,20,35,'شنایدەر',1,'piece',0],
+    ['قاتعی ٣٢ ئەمپێر','Breaker 32A','3606480100011',4,3500,5000,4500,12,9,'شنایدەر',1,'piece',0],
+    ['تەیپی کارەبا','Electrical Tape','6970123400033',4,250,500,400,10,300,'—',1,'piece',0],
+    ['بۆیەی سپی ٤ لیتر','White Paint 4L','6281000500014',5,12000,16000,15000,4,40,'جۆتن',3,'piece',700],
+    ['بۆیەی ڕەنگاوڕەنگ ١ لیتر','Color Paint 1L','6281000500021',5,5000,7000,6500,12,26,'جۆتن',3,'piece',540],
+    ['فڵچەی بۆیە ٣ ئینچ','Paint Brush 3in','6281000500038',5,1000,1750,1500,12,60,'—',3,'piece',0],
+    ['سمێنتی ٥٠ کگ','Cement 50kg','6260500100013',6,7500,9000,8500,1,120,'لافارج',2,'piece',25],
+    ['گەچی ٢٥ کگ','Gypsum 25kg','6260500100020',6,3000,4000,3750,1,45,'—',2,'piece',150],
+    ['چەسپی کاشی ٢٠ کگ','Tile Adhesive 20kg','6260500100037',6,6000,8000,7500,1,30,'سیکا',2,'piece',20],
+    ['سیلیکۆنی شەفاف','Clear Silicone','4007841100014',6,1750,2750,2500,24,70,'سیکا',2,'piece',-3],
+    ['چەکوش','Hammer','6970123400040',7,4000,6000,5500,6,15,'تۆتاڵ',4,'piece',0],
+    ['شریتی پێوانە ٥ مەتر','Tape Measure 5m','6970123400057',7,1500,2500,2250,12,50,'ستانلی',4,'piece',0],
+    ['بڕغوی جۆراوجۆر','Mixed Screws','2000000000011',7,3000,4500,0,1,40,'—',4,'kg',0],
+    ['بزمار','Nails','2000000000028',7,2000,3000,0,1,60,'—',4,'kg',0],
+    ['بۆڕی PPR ٢٠ ملم (٤ مەتر)','PPR Pipe 20mm 4m','8680000100015',8,2500,3500,3250,10,90,'فیرات',2,'piece',0],
+    ['حەنەفیەی ئاو','Water Faucet','8680000100022',8,8000,12000,11000,6,4,'گرۆهێ',2,'piece',0],
   ];
   const products=P.map((p,i)=>({id:i+1,name:p[0],en:p[1],bc:p[2],bcCarton:p[11]==='kg'?'':'1'+p[2].slice(1),cat:p[3],buy:p[4],price:p[5],whole:p[6],dozen:p[7],qty:p[8],brand:p[9],company:p[10],unit:p[11],
     exp:p[12]?dstr(day(p[12])):'',prod:p[12]?dstr(day(-200)):'',cur:'IQD',inv:'INV-'+(2400+(p[10]*7+i)%9),alertDays:0}));
   // two products sold in dollars, like real phone accessories shelves
-  products.push({id:25,name:'شارژەری مۆبایل',en:'Phone Charger',bc:'6970000000017',bcCarton:'',cat:5,buy:4,price:6.5,whole:6,dozen:10,qty:12,brand:'ئەنکەر',company:2,unit:'piece',exp:'',prod:'',cur:'USD',inv:'INV-2405',alertDays:0});
+  products.push({id:25,name:'دریلی کارەبایی ٨٠٠ وات',en:'Electric Drill 800W',bc:'6970000000017',bcCarton:'',cat:7,buy:28,price:39,whole:36,dozen:4,qty:6,brand:'بۆش',company:4,unit:'piece',exp:'',prod:'',cur:'USD',inv:'INV-2405',alertDays:0});
   // running timed discount (like the real داشکاندن tab)
   const ends=day(3,23,59);
-  products[12].disc={price:850,old:1000,ends:ends.getTime()};products[12].price=850;
-  products[10].disc={price:650,old:750,ends:day(1,22,0).getTime()};products[10].price=650;
+  products[11].disc={price:14500,old:16000,ends:ends.getTime()};products[11].price=14500;
+  products[3].disc={price:1750,old:2250,ends:day(1,22,0).getTime()};products[3].price=1750;
 
   const users=[
     {id:1,name:'ئەدمین',pin:'1234',role:'admin',color:'#FFB300',perms:{cashier:1,products:1,stock:1,reports:1,settings:1}},
@@ -470,7 +470,7 @@ function seed(){
       if(d>now) continue;
       const items=[];const cnt=ri(1,5);
       for(let j=0;j<cnt;j++){const p=pick(products.slice(0,24));if(items.find(x=>x.pid===p.id))continue;
-        const q=p.unit==='kg'?+(ri(5,30)/10).toFixed(1):ri(1,p.price<1000?6:3);
+        const q=p.unit==='m'?ri(3,40):isW(p)?+(ri(5,30)/10).toFixed(1):ri(1,p.price<2000?6:3);
         items.push({pid:p.id,name:p.name,qty:q,unit:'piece',price:p.disc?p.disc.old:p.price,buy:p.buy});}
       const total=items.reduce((s,x)=>s+x.price*x.qty,0);
       const r=rnd();let type='cash',paid=total,cust='',phone='',note='';
@@ -482,11 +482,11 @@ function seed(){
   S.sales.sort((a,b)=>a.date-b.date);S.sales.forEach((s,i)=>s.serial=i+1);S.serial=S.sales.length;
   // some loan repayments
   S.sales.filter(s=>s.type!=='cash').slice(0,6).forEach((s,i)=>{if(i%2)return;const amt=Math.min(owedOf(s),Math.round(owedOf(s)/2/250)*250);if(amt>0)S.payments.push({id:uid(),sale:s.id,customer:s.customer,amount:amt,date:new Date(s.date.getTime()+864e5*ri(1,4))});});
-  S.oldLoans=[{id:uid(),serial:1,customer:'کاک ئازاد',phone:'0750 345 6789',amount:85000,paid:25000,date:day(-90),note:'قەرزی دەفتەری کۆن'},
+  S.oldLoans=[{id:uid(),serial:1,customer:'کاک ئازاد',phone:'0750 345 6789',amount:85000,paid:25000,date:day(-90),note:'قەرزی دەفتەری کۆن — کەرەستەی خانووەکەی'},
               {id:uid(),serial:2,customer:'مامۆستا هێمن',phone:'0770 667 8899',amount:42000,paid:0,date:day(-60),note:''}];
   const ex=[['کرێی دووکان',750000,-30],['کارەبا',95000,-18],['مووچە',600000,-5],['ئینتەرنێت',35000,-12],['خواردن',12000,-1],['هاتووچۆ',8000,0]];
   S.expenses=ex.map(([c,a,o])=>({id:uid(),cat:c,amount:a,note:'',date:day(o,13),user:'ئەدمین'}));
-  S.adjustments=[{id:uid(),pid:9,qty:2,reason:'بەسەرچووە',note:'',date:day(-3,9),loss:2*2750},{id:uid(),pid:14,qty:3,reason:'خراپکراوە',note:'کارتۆنەکە دڕابوو',date:day(-1,15),loss:3*350},{id:uid(),pid:7,qty:1,reason:'گەڕاوە بۆ دابینکەر',note:'',date:day(0,9,30),loss:0}];
+  S.adjustments=[{id:uid(),pid:18,qty:4,reason:'بەسەرچووە',note:'',date:day(-3,9),loss:4*1750},{id:uid(),pid:4,qty:3,reason:'خراپکراوە',note:'لە کارتۆنەکەدا شکابوون',date:day(-1,15),loss:3*1500},{id:uid(),pid:10,qty:1,reason:'گەڕاوە بۆ دابینکەر',note:'کار ناکات',date:day(0,9,30),loss:0}];
   S.companyTx=[
     {id:uid(),co:1,type:'buy_loan',amount:1850000,inv:'INV-2401',date:day(-20),note:''},{id:uid(),co:1,type:'pay',amount:1000000,inv:'',date:day(-8),note:'نەقد'},
     {id:uid(),co:2,type:'buy_cash',amount:640000,inv:'INV-2402',date:day(-15),note:''},{id:uid(),co:3,type:'buy_loan',amount:920000,inv:'INV-2403',date:day(-6),note:''},
@@ -504,6 +504,9 @@ const pIqd = p=>toIqd(p.price,p.cur);
 const pBuyIqd = p=>toIqd(p.buy,p.cur);
 const pWholeIqd = p=>toIqd(p.whole||p.price,p.cur);
 const priceStr = (v,cur)=>cur==='USD'?usd(v):iqd(v);
+const isW = p=>p.unit==='kg'||p.unit==='m';
+const uL = p=>p.unit==='m'?'m':'kg';
+const uName = p=>p.unit==='m'?'مەتر':'کیلۆ';
 const profitPct = p=>p.buy?((p.price-p.buy)/p.buy*100):0;
 const emOf = p=>cat(p.cat).em;
 function owedOf(s){ if(s.type==='cash')return 0; const paidLater=S.payments.filter(x=>x.sale===s.id).reduce((a,x)=>a+x.amount,0); return Math.max(0,s.total-s.discount-s.paid-paidLater-returnedValue(s)); }
@@ -517,7 +520,7 @@ function notifs(){
   const out=[];const now=new Date();
   S.products.forEach(p=>{
     if(p.qty<=0) out.push({t:'red',ic:'remove_shopping_cart',m:`${p.name} — تەواوبووە`});
-    else if(p.qty<=10&&p.unit!=='kg') out.push({t:'amber',ic:'inventory',m:`${p.name} — کەمە (${fmt2(p.qty)} ماوە)`});
+    else if(p.qty<=10&&!isW(p)) out.push({t:'amber',ic:'inventory',m:`${p.name} — کەمە (${fmt2(p.qty)} ماوە)`});
     if(p.exp){const d=daysBetween(now,new Date(p.exp));const lim=p.alertDays||S.set.notifDays;
       if(d<0) out.push({t:'red',ic:'event_busy',m:`${p.name} — بەسەرچووە`});
       else if(d<=lim) out.push({t:'amber',ic:'schedule',m:`${p.name} — ${d} ڕۆژ ماوە بۆ بەسەرچوون`});}
@@ -661,15 +664,15 @@ const FKEYS=[
 function viewCashier(){
   const c=cart(),tot=cartTotal();
   const lines=c.items.map((it,i)=>{
-    const p=prod(it.pid),u=lineUnitIqd(it),kg=p.unit==='kg';
+    const p=prod(it.pid),u=lineUnitIqd(it),kg=isW(p);
     const tags=[];if(it.unit==='carton')tags.push(`<span class="tag t-blue">${icon('package_2',13)} کارتۆن ×${p.dozen}</span>`);
     if(it.mode==='whole')tags.push(`<span class="tag t-purple">کۆ (جملە)</span>`);
     if(p.disc&&it.unit!=='carton')tags.push(`<span class="tag t-yellow">${icon('sell',13)} داشکاندن</span>`);
-    if(kg)tags.push(`<span class="tag t-green">⚖ کیلۆ</span>`);
+    if(kg)tags.push(`<span class="tag t-green">${p.unit==='m'?'📏 مەتر':'⚖ کیلۆ'}</span>`);
     return `<div class="line ${i===S._flash?'flash':''}">
       <span class="no">${i+1}</span>
       <div class="pthumb">${emOf(p)}</div>
-      <div class="nm">${esc(p.name)} ${tags.join(' ')}<span class="sub"><span class="num">${fmt(u)}</span> × <span class="num">${kg?fmt2(it.qty)+' kg':it.qty}</span></span></div>
+      <div class="nm">${esc(p.name)} ${tags.join(' ')}<span class="sub"><span class="num">${fmt(u)}</span> × <span class="num">${kg?fmt2(it.qty)+' '+uL(p):it.qty}</span></span></div>
       <div class="qty"><button data-a="minus" data-i="${i}">${icon('remove',16)}</button><span class="num" data-a="setqty" data-i="${i}" style="cursor:pointer">${kg?fmt2(it.qty):it.qty}</span><button data-a="plus" data-i="${i}">${icon('add',16)}</button></div>
       <button class="iconbtn" title="کارتۆن / کۆ" data-a="linemode" data-i="${i}" ${kg?'disabled':''}>${icon('swap_horiz',18)}</button>
       <div class="tot">${iqd(u*it.qty)}</div>
@@ -680,7 +683,7 @@ function viewCashier(){
     ['payments','خەرجیەکان','#FBE5E4','var(--red)','expenses'],['assignment_return','گەڕاندنەوە','#DDF1EE','var(--teal)','returns'],['calculate','بژمێر','#F1E7FB','var(--purple)','calc'],
     ['search','گەڕان','#FCE4EE','var(--pink)','search'],['category','گەڕان بە جۆر','#E8EBFB','var(--indigo)','bycat']]
     .map(([ic,l,bg,col,a])=>`<button class="qb" data-a="fk" data-f="${a}" style="background:${bg};color:${col}">${icon(ic,21)}<span>${l}</span></button>`).join('');
-  const demoBcs=[S.products[0],S.products[10],S.products[6],S.products[12],S.products[20]];
+  const demoBcs=[S.products[3],S.products[6],S.products[14],S.products[11],S.products[0]];
   const recv=toNum(c.recv),recvIqd=c.recvCur==='USD'?recv*S.fx:recv,diff=recvIqd-tot;
   return `<div class="cashier">
    <div class="cash-main">
@@ -740,25 +743,25 @@ function scanCode(v){
 }
 function addToCart(pid,qty=1,unit='piece'){
   const p=prod(pid),c=cart();
-  if(p.unit==='kg'&&unit==='piece'&&qty===1){weighModal(p);return;}
+  if(isW(p)&&unit==='piece'&&qty===1){weighModal(p);return;}
   const ex=c.items.findIndex(x=>x.pid===pid&&x.unit===unit&&!x.mode);
   const inCart=c.items.filter(x=>x.pid===pid).reduce((s,x)=>s+x.qty*(x.unit==='carton'?p.dozen:1),0);
   const need=inCart+qty*(unit==='carton'?p.dozen:1);
   if(!S.set.oversell&&need>p.qty){beep(false);toast(p.qty<=0?`${p.name} — نەماوە`:`${p.name} — تەنها ${fmt2(p.qty)} بەردەستە`,'err');return;}
-  if(ex>=0&&p.unit!=='kg'){c.items[ex].qty+=qty;S._flash=ex;}else{c.items.push({pid,qty,unit});S._flash=c.items.length-1;}
+  if(ex>=0&&!isW(p)){c.items[ex].qty+=qty;S._flash=ex;}else{c.items.push({pid,qty,unit});S._flash=c.items.length-1;}
   beep(true);render();setTimeout(()=>S._flash=-1,50);
   const cartEl=$('.cart');if(cartEl&&S._flash===c.items.length-1)cartEl.scrollTop=cartEl.scrollHeight;
 }
 function weighModal(p){
-  modal(`${mhead('⚖ کێشانی کاڵا — '+esc(p.name),'scale','#2E9E5B')}<div class="mbody">
-    <div class="kv"><span class="k">نرخی یەک کیلۆ</span><span class="v">${iqd(p.price)}</span></div>
-    <div class="field"><label>کێش (کیلۆ)</label><input id="kgv" class="ltr" inputmode="decimal" value="1" autofocus></div>
-    <div class="chips">${[.25,.5,1,1.5,2,3].map(k=>`<button class="chip" data-kg="${k}">${k} kg</button>`).join('')}</div>
+  modal(`${mhead((p.unit==='m'?'📏 پێوانی کاڵا — ':'⚖ کێشانی کاڵا — ')+esc(p.name),'scale','#2E9E5B')}<div class="mbody">
+    <div class="kv"><span class="k">نرخی یەک ${uName(p)}</span><span class="v">${iqd(p.price)}</span></div>
+    <div class="field"><label>بڕ (${uName(p)})</label><input id="kgv" class="ltr" inputmode="decimal" value="1" autofocus></div>
+    <div class="chips">${(p.unit==='m'?[1,2,5,10,25,50]:[.25,.5,1,1.5,2,3]).map(k=>`<button class="chip" data-kg="${k}">${k} ${uL(p)}</button>`).join('')}</div>
     <div class="kv big" style="margin-top:10px"><span class="k">کۆ</span><span class="v" id="kgt">${iqd(p.price)}</span></div>
   </div><div class="mfoot"><button class="btn btn-line" data-a="close">پاشگەزبوونەوە</button><button class="btn btn-green" id="kgok">${icon('add_shopping_cart',18)} دانانە سەبەتە</button></div>`,{cls:'narrow'});
   const inp=$('#kgv'),up=()=>$('#kgt').innerHTML=iqd(toNum(inp.value)*p.price);
   inp.oninput=up;inp.select();$$('[data-kg]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.kg;up();});
-  const ok=()=>{const k=toNum(inp.value);if(k<=0)return;if(!S.set.oversell&&k>p.qty){toast(`تەنها ${fmt2(p.qty)} کیلۆ بەردەستە`,'err');return;}closeModal();const c=cart();c.items.push({pid:p.id,qty:k,unit:'piece'});S._flash=c.items.length-1;beep();render();};
+  const ok=()=>{const k=toNum(inp.value);if(k<=0)return;if(!S.set.oversell&&k>p.qty){toast(`تەنها ${fmt2(p.qty)} ${uName(p)} بەردەستە`,'err');return;}closeModal();const c=cart();c.items.push({pid:p.id,qty:k,unit:'piece'});S._flash=c.items.length-1;beep();render();};
   $('#kgok').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok();};
 }
 function lineModeModal(i){
@@ -772,7 +775,7 @@ function lineModeModal(i){
 }
 function qtyModal(i){
   const it=cart().items[i],p=prod(it.pid);
-  modal(`${mhead('بڕ — '+esc(p.name),'edit')}<div class="mbody"><div class="field"><label>${p.unit==='kg'?'کێش (کیلۆ)':it.unit==='carton'?'ژمارەی کارتۆن':'ژمارە'}</label><input id="qv" class="ltr" inputmode="decimal" value="${it.qty}" autofocus></div></div>
+  modal(`${mhead('بڕ — '+esc(p.name),'edit')}<div class="mbody"><div class="field"><label>${isW(p)?'بڕ ('+uName(p)+')':it.unit==='carton'?'ژمارەی کارتۆن':'ژمارە'}</label><input id="qv" class="ltr" inputmode="decimal" value="${it.qty}" autofocus></div></div>
    <div class="mfoot"><button class="btn btn-line" data-a="close">پاشگەزبوونەوە</button><button class="btn btn-fill" id="qok">باشە</button></div>`,{cls:'narrow'});
   const inp=$('#qv');inp.select();
   const ok=()=>{const q=toNum(inp.value);if(q<=0)return;const need=q*(it.unit==='carton'?p.dozen:1);if(!S.set.oversell&&need>p.qty){toast(`تەنها ${fmt2(p.qty)} بەردەستە`,'err');return;}it.qty=q;closeModal();render();};
@@ -808,7 +811,7 @@ function searchModal(q,stockMode){
    <div class="mbody"><div class="searchbar" style="box-shadow:none;border:1px solid var(--line)">${icon('search')}<input id="sq" placeholder="ناو، کوردی، یان باڕکۆد..." value="${esc(q)}" autofocus></div><div id="sres" style="margin-top:10px"></div></div>`,{cls:'wide'});
   const draw=()=>{const v=kuDigits($('#sq').value.trim()).toLowerCase();
     const list=v?S.products.filter(p=>p.name.includes(v)||p.en.toLowerCase().includes(v)||p.bc.includes(v)):S.products;
-    $('#sres').innerHTML=list.length?`<div class="tablewrap" style="box-shadow:none;border:1px solid #EEF2F4;max-height:55dvh"><table><thead><tr><th></th><th>ناوی کاڵا</th><th>بارکۆد</th><th>نرخ</th><th>بەردەست</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td><div class="pthumb">${emOf(p)}</div></td><td><b>${esc(p.name)}</b><div class="muted" style="font-size:11px">${esc(p.en)}</div></td><td class="num muted">${p.bc}</td><td>${priceStr(p.price,p.cur)}</td><td><span class="tag ${p.qty<=0?'t-red':p.qty<=10?'t-amber':'t-green'}">${p.qty<=0?'نەماوە':fmt2(p.qty)+(p.unit==='kg'?' kg':'')}</span></td><td>${stockMode?'':`<button class="btn btn-green btn-sm" data-add="${p.id}" ${p.qty<=0&&!S.set.oversell?'disabled':''}>زیادکە</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${icon('search_off')}<div>هیچ کاڵایەک نەدۆزرایەوە</div></div>`;
+    $('#sres').innerHTML=list.length?`<div class="tablewrap" style="box-shadow:none;border:1px solid #EEF2F4;max-height:55dvh"><table><thead><tr><th></th><th>ناوی کاڵا</th><th>بارکۆد</th><th>نرخ</th><th>بەردەست</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td><div class="pthumb">${emOf(p)}</div></td><td><b>${esc(p.name)}</b><div class="muted" style="font-size:11px">${esc(p.en)}</div></td><td class="num muted">${p.bc}</td><td>${priceStr(p.price,p.cur)}</td><td><span class="tag ${p.qty<=0?'t-red':p.qty<=10?'t-amber':'t-green'}">${p.qty<=0?'نەماوە':fmt2(p.qty)+(isW(p)?' '+uL(p):'')}</span></td><td>${stockMode?'':`<button class="btn btn-green btn-sm" data-add="${p.id}" ${p.qty<=0&&!S.set.oversell?'disabled':''}>زیادکە</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${icon('search_off')}<div>هیچ کاڵایەک نەدۆزرایەوە</div></div>`;
     $$('[data-add]').forEach(b=>b.onclick=()=>{closeModal();addToCart(+b.dataset.add);});};
   $('#sq').oninput=draw;draw();
 }
@@ -826,7 +829,7 @@ function camModal(){
     <div style="width:70%;height:90px;border:3px solid var(--dx1);border-radius:12px;position:relative"><div class="scanline" style="position:absolute;left:0;right:0;height:2px;background:var(--dx1);box-shadow:0 0 14px var(--dx1);animation:scanl 1.2s linear infinite"></div></div>
     <span style="position:absolute;bottom:10px;font-size:12px;opacity:.8">${icon('flash_on',16)} تیشکدانەوە</span></div>
    <p class="muted">لە مۆبایل و تابلێت، کامێرا وەک سکانەر کار دەکات. لە دیمۆدا کاڵایەک بە هەڕەمەکی سکان دەکرێت.</p></div>`,{cls:'narrow'});
-  setTimeout(()=>{if(!topModal())return;closeModal();const p=pick(S.products.filter(x=>x.qty>0&&x.unit!=='kg'));addToCart(p.id);toast('سکان کرا: '+p.name,'ok');},1600);
+  setTimeout(()=>{if(!topModal())return;closeModal();const p=pick(S.products.filter(x=>x.qty>0&&!isW(x)));addToCart(p.id);toast('سکان کرا: '+p.name,'ok');},1600);
 }
 
 /* ---------- calculator ---------- */
@@ -894,7 +897,7 @@ function checkoutModal(){
     if(st.type!=='cash'&&!st.name.trim()){toast('ناوی کڕیار بنووسە','err');$('#coName').focus();return;}
     if(st.type==='partial'&&k.remain<=0){st.type='cash';}
     const items=c.items.map(it=>{const p=prod(it.pid);const pcs=it.unit==='carton'?it.qty*p.dozen:it.qty;
-      return {pid:p.id,name:p.name,qty:it.qty,unit:it.unit,pcs,price:lineUnitIqd(it),buy:pBuyIqd(p)*(it.unit==='carton'?p.dozen:1),kg:p.unit==='kg'};});
+      return {pid:p.id,name:p.name,qty:it.qty,unit:it.unit,pcs,price:lineUnitIqd(it),buy:pBuyIqd(p)*(it.unit==='carton'?p.dozen:1),kg:isW(p),ul:uL(p)};});
     items.forEach(x=>{prod(x.pid).qty=+(prod(x.pid).qty-x.pcs).toFixed(3);});
     const sale={id:uid(),serial:++S.serial,date:new Date(),items,total:tot,discount:k.disc,paid:st.type==='cash'?k.net:k.paidIqd,change:st.type==='cash'?k.change:0,
       type:st.type,customer:st.name.trim(),phone:st.phone.trim(),note:st.note.trim(),cashier:S.user.name,cur:st.cur,returned:[]};
@@ -920,7 +923,7 @@ function receiptHtml(s){
     <div class="kv"><span class="k">کاشێر</span><span>${esc(s.cashier)}</span></div>
     ${s.customer?`<div class="kv"><span class="k">کڕیار</span><span>${esc(s.customer)} ${s.phone?`<span class="num">${esc(s.phone)}</span>`:''}</span></div>`:''}
     <table><thead><tr><th>کاڵا</th><th>بڕ</th><th>نرخ</th><th>کۆ</th></tr></thead><tbody>
-     ${s.items.map(x=>`<tr><td>${esc(x.name)}${x.unit==='carton'?' (کارتۆن)':''}</td><td class="num">${x.kg?fmt2(x.qty)+'kg':x.qty}</td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.price*x.qty)}</td></tr>`).join('')}
+     ${s.items.map(x=>`<tr><td>${esc(x.name)}${x.unit==='carton'?' (کارتۆن)':''}</td><td class="num">${x.kg?fmt2(x.qty)+(x.ul||'kg'):x.qty}</td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.price*x.qty)}</td></tr>`).join('')}
     </tbody></table>
     <div class="rsep"></div>
     ${s.discount?`<div class="kv"><span class="k">کۆی بەپێش داشکاندن</span><span class="num">${fmt(s.total)}</span></div><div class="kv"><span class="k">داشکاندن</span><span class="num">- ${fmt(s.discount)}</span></div>`:''}
@@ -967,7 +970,7 @@ function saleDetail(s){
     <div class="three"><div class="box box-grey" style="margin:0"><div class="muted" style="font-size:12px">بەروار</div><b class="num">${dtstr(s.date)}</b></div>
      <div class="box box-grey" style="margin:0"><div class="muted" style="font-size:12px">کاشێر</div><b>${esc(s.cashier)}</b></div>
      <div class="box box-grey" style="margin:0"><div class="muted" style="font-size:12px">کۆی گشتی</div><b>${iqd(s.total-s.discount)}</b></div></div>
-    <div class="tablewrap" style="box-shadow:none;border:1px solid #EEF2F4;margin-top:12px"><table><thead><tr><th>کاڵا</th><th>بڕ</th><th>نرخ</th><th>کۆ</th></tr></thead><tbody>${s.items.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${x.kg?fmt2(x.qty)+' kg':x.qty}${x.unit==='carton'?' کارتۆن':''}</td><td>${iqd(x.price)}</td><td>${iqd(x.price*x.qty)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tablewrap" style="box-shadow:none;border:1px solid #EEF2F4;margin-top:12px"><table><thead><tr><th>کاڵا</th><th>بڕ</th><th>نرخ</th><th>کۆ</th></tr></thead><tbody>${s.items.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${x.kg?fmt2(x.qty)+' '+(x.ul||'kg'):x.qty}${x.unit==='carton'?' کارتۆن':''}</td><td>${iqd(x.price)}</td><td>${iqd(x.price*x.qty)}</td></tr>`).join('')}</tbody></table></div>
     ${s.discount?`<div class="kv"><span class="k">داشکاندن</span><span class="v neg">-${iqd(s.discount)}</span></div>`:''}
     ${s.type!=='cash'?`<div class="box box-amber" style="margin-top:10px"><div class="bt">${icon('person',16)} ${esc(s.customer)} <span class="num">${esc(s.phone)}</span></div><div class="kv"><span class="k">ماوەی قەرز</span><span class="v neg">${iqd(owedOf(s))}</span></div>${s.note?`<div class="muted">تیبینی: ${esc(s.note)}</div>`:''}</div>`:''}
     ${s.returned.length?`<div class="box box-blue" style="margin-top:10px"><div class="bt">${icon('assignment_return',16)} گەڕاوەتەوە</div>${s.returned.map(r=>`<div class="kv"><span class="k">${esc(r.name)} × ${r.qty}</span><span class="v">${iqd(r.amount)}</span></div>`).join('')}</div>`:''}
@@ -1119,7 +1122,7 @@ function viewProducts(){
   let list=S.products.filter(p=>(!f.cat||p.cat===f.cat)&&(!f.disc||p.disc)&&(!f.inv||p.inv===f.inv)&&(!v||p.name.includes(v)||p.en.toLowerCase().includes(v)||p.bc.includes(v)||p.bcCarton.includes(v)));
   const now=new Date();
   const value=S.products.reduce((a,p)=>a+pBuyIqd(p)*Math.max(0,p.qty),0);
-  const low=S.products.filter(p=>p.qty<=10&&p.unit!=='kg').length;
+  const low=S.products.filter(p=>p.qty<=10&&!isW(p)).length;
   const exp=S.products.filter(p=>p.exp&&daysBetween(now,new Date(p.exp))<=S.set.notifDays).length;
   const tb=[['add_box','کاڵای نوێ زیادبکە','var(--green)','newprod'],['playlist_add','زیادکردنی بەکۆمەڵ','var(--indigo)','bulk'],['document_scanner','وێنەی فاتورە','var(--purple)','invoice'],
     ...(S.set.scanEntry?[['bolt','تۆمارکردنی خێرا','var(--amber)','fastentry']]:[]),['qr_code_2','دروستکردنی بارکۆد','var(--ink)','barcode'],['sell','نرخ بۆ سەر ڕەفە','var(--pink)','shelf'],['apartment','حساباتی کۆمپانیا','var(--teal)','companies'],['category','جۆر و براند','var(--cyan)','cats'],['help','ڕێنمایی','var(--muted)','help']]
@@ -1144,9 +1147,9 @@ function viewProducts(){
       <td><b>${esc(p.name)}</b> ${p.cur==='USD'?'<span class="tag t-usd">$</span>':''}<div class="muted" style="font-size:11px">${esc(p.en)} • ${esc(cat(p.cat).name)}${p.brand&&p.brand!=='—'?' • '+esc(p.brand):''}</div></td>
       <td class="num muted" style="font-size:12px">${p.bc}</td>
       <td class="hide-sm">${S.user.role==='admin'?priceStr(p.buy,p.cur):'<span class="muted">••••</span>'}</td>
-      <td>${p.disc?`<span class="strike num" style="font-size:11px">${fmt(p.disc.old)}</span><br><span class="tag t-yellow">${priceStr(p.price,p.cur)}</span>`:priceStr(p.price,p.cur)}${p.unit==='kg'?' <span class="muted" style="font-size:11px">/کگ</span>':''}</td>
+      <td>${p.disc?`<span class="strike num" style="font-size:11px">${fmt(p.disc.old)}</span><br><span class="tag t-yellow">${priceStr(p.price,p.cur)}</span>`:priceStr(p.price,p.cur)}${isW(p)?` <span class="muted" style="font-size:11px">/${p.unit==='m'?'مەتر':'کگ'}</span>`:''}</td>
       <td class="hide-sm"><span class="tag ${pp<0?'t-red':pp<15?'t-amber':'t-green'} num">${pp.toFixed(0)}%</span></td>
-      <td><span class="tag ${p.qty<=0?'t-red':p.qty<=10?'t-amber':'t-green'} num">${fmt2(p.qty)}${p.unit==='kg'?' kg':''}</span>${p.dozen>1?`<div class="muted num" style="font-size:10px">${(p.qty/p.dozen).toFixed(1)} کارتۆن</div>`:''}</td>
+      <td><span class="tag ${p.qty<=0?'t-red':p.qty<=10?'t-amber':'t-green'} num">${fmt2(p.qty)}${isW(p)?' '+uL(p):''}</span>${p.dozen>1?`<div class="muted num" style="font-size:10px">${(p.qty/p.dozen).toFixed(1)} ${p.unit==="m"?"لەفە":"کارتۆن"}</div>`:''}</td>
       <td class="hide-sm">${d===null?'<span class="muted">—</span>':d<0?'<span class="tag t-red">بەسەرچووە</span>':d<=S.set.notifDays?`<span class="tag t-amber num">${d} ڕۆژ</span>`:`<span class="muted num" style="font-size:12px">${p.exp}</span>`}</td>
       <td class="hide-sm" style="font-size:12px">${esc(co(p.company).name)}</td></tr>`;}).join('')}
    </tbody></table></div>`:`<div class="empty">${icon('inventory_2')}<div>هیچ کاڵایەک نییە</div></div>`}`;
@@ -1282,9 +1285,9 @@ function coStatement(id){
    <div class="mfoot"><button class="btn btn-line" data-a="close">داخستن</button><button class="btn btn-fill" data-a="toastprint">${icon('print',18)} چاپکردن</button></div>`,{cls:'wide'});
 }
 function invoiceModal(){
-  const lines=[['شیری تازە ١ لیتر',48,1100,'6260018410021'],['ماستی ١ کگ',24,1350,'6260018410014'],['پەنیری سپی ٥٠٠ گ',16,2750,'6260018410038'],['لەبنەی ٤٠٠ گ',20,1600,'6260018410045']];
+  const lines=[['بۆیەی سپی ٤ لیتر',24,12000,'6281000500014'],['بۆیەی ڕەنگاوڕەنگ ١ لیتر',36,5000,'6281000500021'],['فڵچەی بۆیە ٣ ئینچ',48,1000,'6281000500038'],['ڕۆڵەری بۆیە ٩ ئینچ',20,2500,'6281000500045']];
   modal(`${mhead('وێنەی فاتورە','document_scanner','#8E58EB')}<div class="mbody"><div class="two">
-    <div><div class="invoice" id="invImg"><div class="scanline hide" id="invScan"></div><b>کارگەی شیری هەولێر</b><div style="font-size:10px;color:#888">فاتورە ژمارە: INV-2410 • ${dstr(new Date())}</div><hr style="border:none;border-top:1px dashed #ccc">
+    <div><div class="invoice" id="invImg"><div class="scanline hide" id="invScan"></div><b>کارگەی بۆیەی کوردستان</b><div style="font-size:10px;color:#888">فاتورە ژمارە: INV-2410 • ${dstr(new Date())}</div><hr style="border:none;border-top:1px dashed #ccc">
       ${lines.map(l=>`<div style="display:flex;justify-content:space-between;font-family:serif;font-style:italic"><span>${l[0]}</span><span class="num">${l[1]} × ${fmt(l[2])}</span></div>`).join('')}<hr style="border:none;border-top:1px dashed #ccc"><div style="text-align:left" class="num">Total: ${fmt(lines.reduce((a,l)=>a+l[1]*l[2],0))}</div></div>
      <p class="muted" style="font-size:12px">وێنەی فاتورەی کۆمپانیا بگرە یان Paste بکە. سیستەمەکە بە زیرەکی دەستکرد (Claude) کاڵاکان، بڕ و نرخی کڕین دەخوێنێتەوە.</p>
      <button class="btn btn-purple" style="width:100%" id="invGo">${icon('auto_awesome',18)} خوێندنەوەی فاتورە</button></div>
@@ -1293,8 +1296,8 @@ function invoiceModal(){
     setTimeout(()=>{$('#invScan').classList.add('hide');
       $('#invOut').innerHTML=`<div class="box box-green"><div class="bt">${icon('check_circle',16)} ${lines.length} کاڵا خوێندرایەوە</div>${lines.map(l=>{const ex=S.products.find(p=>p.bc===l[3]);return `<div class="kv" style="border-top:1px dashed #CBE8D4"><span><b>${l[0]}</b><div class="muted" style="font-size:11px">${ex?'کاڵای هەیە — بڕ و نرخ نوێ دەکرێتەوە':'<span style="color:#1565A8">کاڵای نوێ</span>'}</div></span><span class="num">+${l[1]} • ${fmt(l[2])}</span></div>`;}).join('')}</div>
        <button class="btn btn-green" style="width:100%" id="invAdd">${icon('playlist_add',18)} زیادکردن بۆ کۆگا</button>`;
-      $('#invAdd').onclick=()=>{lines.forEach(l=>{const ex=S.products.find(p=>p.bc===l[3]);if(ex){ex.qty+=l[1];ex.buy=l[2];ex.inv='INV-2410';}else S.products.push({id:uid(),name:l[0],en:'Labneh 400g',bc:l[3],bcCarton:'',cat:2,buy:l[2],price:Math.round(l[2]*1.3/250)*250,whole:0,dozen:1,qty:l[1],brand:'شیری هەولێر',company:4,unit:'piece',exp:'',prod:'',cur:'IQD',inv:'INV-2410',alertDays:0});});
-        S.companyTx.push({id:uid(),co:4,type:'buy_loan',amount:lines.reduce((a,l)=>a+l[1]*l[2],0),inv:'INV-2410',note:'وێنەی فاتورە',date:new Date()});closeModal();render();toast('کاڵاکان زیادکران بۆ کۆگا','ok');};
+      $('#invAdd').onclick=()=>{lines.forEach(l=>{const ex=S.products.find(p=>p.bc===l[3]);if(ex){ex.qty+=l[1];ex.buy=l[2];ex.inv='INV-2410';}else S.products.push({id:uid(),name:l[0],en:'Paint Roller 9in',bc:l[3],bcCarton:'',cat:5,buy:l[2],price:Math.round(l[2]*1.3/250)*250,whole:0,dozen:1,qty:l[1],brand:'جۆتن',company:3,unit:'piece',exp:'',prod:'',cur:'IQD',inv:'INV-2410',alertDays:0});});
+        S.companyTx.push({id:uid(),co:3,type:'buy_loan',amount:lines.reduce((a,l)=>a+l[1]*l[2],0),inv:'INV-2410',note:'وێنەی فاتورە',date:new Date()});closeModal();render();toast('کاڵاکان زیادکران بۆ کۆگا','ok');};
     },2200);};
 }
 function bulkModal(){
@@ -1311,8 +1314,8 @@ function bulkModal(){
 function fastEntryModal(){
   modal(`${mhead('تۆمارکردنی خێرا','bolt','#F2A33C')}<div class="mbody"><div class="two"><div style="background:#111;border-radius:16px;min-height:250px;display:grid;place-items:center;color:#fff;text-align:center;padding:16px">
      <div>${icon('photo_camera',48)}<div style="margin-top:8px">١. بارکۆد سکان بکە<br>٢. وێنەی کاڵاکە بگرە</div></div></div>
-    <div><div class="box box-amber"><div class="bt">${icon('auto_awesome',16)} بۆ دوکانی ٥٠٠٠ کاڵا</div><div style="font-size:13px;line-height:2">لە مۆبایل بارکۆد سکان دەکەیت و وێنەی کاڵا دەگریت. سیستەمەکە خۆکارانە ناوی کوردی و ئینگلیزی، براند و جۆر پڕ دەکاتەوە. تەنها نرخ دەنووسیت.</div></div>
-     <div class="field"><label>بارکۆد</label><input class="ltr" value="6281036110029" readonly></div><div class="field"><label>ناوی کاڵا (خۆکار)</label><input value="بسکیتی ڤانیلا" readonly></div><div class="two"><div class="field"><label>براند (خۆکار)</label><input value="ئۆلکەر" readonly></div><div class="field"><label>جۆر (خۆکار)</label><input value="🍫 شیرینی" readonly></div></div></div></div></div>
+    <div><div class="box box-amber"><div class="bt">${icon('auto_awesome',16)} بۆ کۆگای هەزاران کاڵا</div><div style="font-size:13px;line-height:2">لە مۆبایل بارکۆد سکان دەکەیت و وێنەی کاڵا دەگریت. سیستەمەکە خۆکارانە ناوی کوردی و ئینگلیزی، براند و جۆر پڕ دەکاتەوە. تەنها نرخ دەنووسیت.</div></div>
+     <div class="field"><label>بارکۆد</label><input class="ltr" value="8718699600035" readonly></div><div class="field"><label>ناوی کاڵا (خۆکار)</label><input value="گڵۆپی LED ٩ وات" readonly></div><div class="two"><div class="field"><label>براند (خۆکار)</label><input value="فیلیپس" readonly></div><div class="field"><label>جۆر (خۆکار)</label><input value="💡 گڵۆپ و ڕووناکی" readonly></div></div></div></div></div>
    <div class="mfoot"><button class="btn btn-line" data-a="close">داخستن</button></div>`,{cls:'wide'});
 }
 function catsModal(){
